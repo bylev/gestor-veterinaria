@@ -40,4 +40,8 @@ public class PetService {
         }
         return false;
     }
+
+    public Optional<Pet> update(Integer mascotaId, Pet pet){
+        return petRepository.update(mascotaId, pet);
+    }
 }

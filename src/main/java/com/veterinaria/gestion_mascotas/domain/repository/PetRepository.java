@@ -12,4 +12,6 @@ public interface PetRepository {
     List<Pet> getByEdad(int edad);
     Pet save(Pet pet);
     void delete(Integer mascotaId);
+    Optional<Pet> update(Integer mascotaId, Pet pet);
+
 }

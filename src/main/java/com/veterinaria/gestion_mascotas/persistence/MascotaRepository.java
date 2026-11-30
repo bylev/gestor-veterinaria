@@ -57,6 +57,26 @@ public class MascotaRepository implements PetRepository {
     }
 
     @Override
+    public Optional<Pet> update(Integer mascotaId, Pet pet){
+        return mascotaCrudRepository.findById(mascotaId).map(mascota -> {
+            mascota.setNombre(pet.getNombre());
+            mascota.setRaza(pet.getRaza());
+            mascota.setEspecie(pet.getEspecie());
+            mascota.setSexo(pet.getSexo());
+            mascota.setPeso(pet.getPeso());
+            mascota.setEdad(pet.getEdad());
+            mascota.setImageUrl(pet.getImageUrl());
+
+            if (pet.getOwnerId() != null) {
+                Tutor tutor = new Tutor();
+                tutor.setIdTutor(pet.getOwnerId());
+                mascota.setTutor(tutor);
+            }
+            return mapper.toPet(mascotaCrudRepository.save(mascota));
+        });
+    }
+
+    @Override
     public void delete(Integer mascotaId) {
         mascotaCrudRepository.deleteById(mascotaId);
     }

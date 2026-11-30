@@ -111,4 +111,18 @@ public class PetController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Update a pet", description = "Update an existing pet by its ID")
+    @ApiResponse(responseCode = "200", description = "Pet updated")
+    @ApiResponse(responseCode = "404", description = "Pet not found")
+    @ApiResponse(responseCode = "500", description = "Internal server error")
+    public ResponseEntity<Pet> update(
+            @Parameter(description = "ID of the pet to update", example = "4", required = true)
+            @PathVariable("id") Integer mascotaId,
+            @RequestBody Pet pet) {
+        return petService.update(mascotaId, pet)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }
